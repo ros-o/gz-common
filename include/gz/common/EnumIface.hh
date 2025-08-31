@@ -146,8 +146,18 @@ namespace ignition
 #endif
     template<typename Enum>
     class EnumIterator
-    : std::iterator<std::bidirectional_iterator_tag, Enum>
     {
+    public:
+      typedef std::bidirectional_iterator_tag iterator_category;
+      /// The type "pointed to" by the iterator.
+      typedef Enum value_type;
+      /// Distance between iterators is represented as this type.
+      typedef ptrdiff_t difference_type;
+      /// This type represents a pointer-to-value_type.
+      typedef Enum *pointer;
+      /// This type represents a reference-to-value_type.
+      typedef Enum &reference;
+
       /// \brief Constructor
       public: EnumIterator()
       {
